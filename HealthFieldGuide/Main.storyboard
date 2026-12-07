@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="TBC-aa-001">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Tab Bar Controller-->
+        <scene sceneID="SCN-aa-001">
+            <objects>
+                <tabBarController id="TBC-aa-001" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="TBR-aa-001">
+                        <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="NVC-aa-001" kind="relationship" relationship="viewControllers" id="RLS-aa-001"/>
+                        <segue destination="NVC-aa-002" kind="relationship" relationship="viewControllers" id="RLS-aa-002"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FRA-aa-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1200" y="600"/>
+        </scene>
+        <!--Discover Navigation Controller-->
+        <scene sceneID="SCN-aa-002">
+            <objects>
+                <navigationController id="NVC-aa-001" userLabel="Discover Navigation Controller" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Discover" image="magnifyingglass" catalog="system" id="TBI-aa-001"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="NVB-aa-001">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="DIS-aa-001" kind="relationship" relationship="rootViewController" id="RLS-aa-003"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FRA-aa-002" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-400" y="200"/>
+        </scene>
+        <!--Discover-->
+        <scene sceneID="SCN-aa-003">
+            <objects>
+                <tableViewController id="DIS-aa-001" customClass="DiscoverTableViewController" customModule="HealthFieldGuide" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="88" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="DTV-aa-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <searchBar key="tableHeaderView" contentMode="redraw" placeholder="Search health topics (alcohol, drugs, sleep…)" id="SRB-aa-001">
+                            <rect key="frame" x="0.0" y="0.0" width="393" height="56"/>
+                            <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
+                            <textInputTraits key="textInputTraits" autocorrectionType="no" returnKeyType="search"/>
+                        </searchBar>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="TopicCell" id="DCL-aa-001" customClass="TopicTableViewCell" customModule="HealthFieldGuide" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="106" width="393" height="88"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="DCL-aa-001" id="DCV-aa-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="362.66666666666669" height="88"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="DIM-aa-001" userLabel="Thumbnail">
+                                            <rect key="frame" x="20" y="12" width="64" height="64"/>
+                                            <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="64" id="AUT-00-001"/>
+                                                <constraint firstAttribute="height" constant="64" id="AUT-00-002"/>
+                                            </constraints>
+                                        </imageView>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Topic Title" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DTL-aa-001" userLabel="Title">
+                                            <rect key="frame" x="96" y="14" width="258.66666666666669" height="20.333333333333332"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Categories" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DSL-aa-001" userLabel="Subtitle">
+                                            <rect key="frame" x="96" y="38.333333333333336" width="258.66666666666669" height="18"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="DIM-aa-001" firstAttribute="leading" secondItem="DCV-aa-001" secondAttribute="leadingMargin" id="AUT-00-003"/>
+                                        <constraint firstItem="DIM-aa-001" firstAttribute="top" secondItem="DCV-aa-001" secondAttribute="top" constant="12" id="AUT-00-004"/>
+                                        <constraint firstItem="DCV-aa-001" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="DIM-aa-001" secondAttribute="bottom" constant="12" id="AUT-00-005"/>
+                                        <constraint firstItem="DTL-aa-001" firstAttribute="leading" secondItem="DIM-aa-001" secondAttribute="trailing" constant="12" id="AUT-00-006"/>
+                                        <constraint firstItem="DCV-aa-001" firstAttribute="trailingMargin" secondItem="DTL-aa-001" secondAttribute="trailing" id="AUT-00-007"/>
+                                        <constraint firstItem="DTL-aa-001" firstAttribute="top" secondItem="DCV-aa-001" secondAttribute="top" constant="14" id="AUT-00-008"/>
+                                        <constraint firstItem="DSL-aa-001" firstAttribute="top" secondItem="DTL-aa-001" secondAttribute="bottom" constant="4" id="AUT-00-009"/>
+                                        <constraint firstItem="DSL-aa-001" firstAttribute="leading" secondItem="DTL-aa-001" secondAttribute="leading" id="AUT-00-010"/>
+                                        <constraint firstItem="DSL-aa-001" firstAttribute="trailing" secondItem="DTL-aa-001" secondAttribute="trailing" id="AUT-00-011"/>
+                                        <constraint firstItem="DCV-aa-001" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="DSL-aa-001" secondAttribute="bottom" constant="14" id="AUT-00-012"/>
+                                        <constraint firstItem="DCV-aa-001" firstAttribute="bottom" secondItem="DSL-aa-001" secondAttribute="bottom" constant="14" priority="250" id="AUT-00-013"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="subtitleLabel" destination="DSL-aa-001" id="AUT-00-014"/>
+                                    <outlet property="thumbnailImageView" destination="DIM-aa-001" id="AUT-00-015"/>
+                                    <outlet property="titleLabel" destination="DTL-aa-001" id="AUT-00-016"/>
+                                    <segue destination="DET-aa-001" kind="show" identifier="showDetail" id="SHW-aa-001"/>
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="DIS-aa-001" id="AUT-00-017"/>
+                            <outlet property="delegate" destination="DIS-aa-001" id="AUT-00-018"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Discover" id="DNI-aa-001"/>
+                    <connections>
+                        <outlet property="searchBar" destination="SRB-aa-001" id="AUT-00-019"/>
+                    </connections>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FRA-aa-003" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="400" y="200"/>
+        </scene>
+        <!--Topic Detail-->
+        <scene sceneID="SCN-aa-004">
+            <objects>
+                <viewController id="DET-aa-001" customClass="TopicDetailViewController" customModule="HealthFieldGuide" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="DVW-aa-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DSV-aa-001">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="DST-aa-001" userLabel="Content Stack">
+                                        <rect key="frame" x="20" y="16" width="353" height="420"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="DHI-aa-001" userLabel="Header Image">
+                                                <rect key="frame" x="0.0" y="0.0" width="353" height="220"/>
+                                                <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="220" id="AUT-00-020"/>
+                                                </constraints>
+                                            </imageView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Topic Title" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DHT-aa-001" userLabel="Title">
+                                                <rect key="frame" x="0.0" y="234" width="353" height="34"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Categories" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DHC-aa-001" userLabel="Categories">
+                                                <rect key="frame" x="0.0" y="282" width="353" height="18"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="My notes" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DHP-aa-001" userLabel="Personal Notes">
+                                                <rect key="frame" x="0.0" y="314" width="353" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCallout"/>
+                                                <color key="textColor" systemColor="systemIndigoColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="DBS-aa-001" userLabel="Button Stack">
+                                                <rect key="frame" x="0.0" y="348.33333333333331" width="353" height="44"/>
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DSB-aa-001" userLabel="Save Button">
+                                                        <rect key="frame" x="0.0" y="0.0" width="170.66666666666666" height="44"/>
+                                                        <state key="normal" title="Save to Collection"/>
+                                                        <connections>
+                                                            <action selector="saveTapped:" destination="DET-aa-001" eventType="touchUpInside" id="AUT-00-021"/>
+                                                        </connections>
+                                                    </button>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DSH-aa-001" userLabel="Share Button">
+                                                        <rect key="frame" x="182.66666666666666" y="0.0" width="170.33333333333334" height="44"/>
+                                                        <state key="normal" title="Share"/>
+                                                        <connections>
+                                                            <action selector="shareTapped:" destination="DET-aa-001" eventType="touchUpInside" id="AUT-00-022"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="AUT-00-023"/>
+                                                </constraints>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="DSS-aa-001" userLabel="Sections Stack">
+                                                <rect key="frame" x="0.0" y="406.33333333333331" width="353" height="13.666666666666686"/>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="DST-aa-001" firstAttribute="top" secondItem="DCG-aa-001" secondAttribute="top" constant="16" id="AUT-00-024"/>
+                                    <constraint firstItem="DST-aa-001" firstAttribute="leading" secondItem="DCG-aa-001" secondAttribute="leading" constant="20" id="AUT-00-025"/>
+                                    <constraint firstItem="DCG-aa-001" firstAttribute="trailing" secondItem="DST-aa-001" secondAttribute="trailing" constant="20" id="AUT-00-026"/>
+                                    <constraint firstItem="DCG-aa-001" firstAttribute="bottom" secondItem="DST-aa-001" secondAttribute="bottom" constant="32" id="AUT-00-027"/>
+                                    <constraint firstItem="DST-aa-001" firstAttribute="width" secondItem="DFG-aa-001" secondAttribute="width" constant="-40" id="AUT-00-028"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="DCG-aa-001"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="DFG-aa-001"/>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="DSA-aa-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="DSV-aa-001" firstAttribute="top" secondItem="DVW-aa-001" secondAttribute="top" id="AUT-00-029"/>
+                            <constraint firstItem="DVW-aa-001" firstAttribute="bottom" secondItem="DSV-aa-001" secondAttribute="bottom" id="AUT-00-030"/>
+                            <constraint firstItem="DSV-aa-001" firstAttribute="leading" secondItem="DSA-aa-001" secondAttribute="leading" id="AUT-00-031"/>
+                            <constraint firstItem="DSA-aa-001" firstAttribute="trailing" secondItem="DSV-aa-001" secondAttribute="trailing" id="AUT-00-032"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Topic" largeTitleDisplayMode="never" id="DNI-aa-002">
+                        <barButtonItem key="rightBarButtonItem" title="Edit Notes" id="DEB-aa-001">
+                            <connections>
+                                <action selector="editTapped:" destination="DET-aa-001" id="AUT-00-033"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="categoriesLabel" destination="DHC-aa-001" id="AUT-00-034"/>
+                        <outlet property="editBarButton" destination="DEB-aa-001" id="AUT-00-035"/>
+                        <outlet property="headerImageView" destination="DHI-aa-001" id="AUT-00-036"/>
+                        <outlet property="personalNotesLabel" destination="DHP-aa-001" id="AUT-00-037"/>
+                        <outlet property="saveButton" destination="DSB-aa-001" id="AUT-00-038"/>
+                        <outlet property="scrollView" destination="DSV-aa-001" id="AUT-00-039"/>
+                        <outlet property="sectionsStackView" destination="DSS-aa-001" id="AUT-00-040"/>
+                        <outlet property="shareButton" destination="DSH-aa-001" id="AUT-00-041"/>
+                        <outlet property="titleLabel" destination="DHT-aa-001" id="AUT-00-042"/>
+                        <segue destination="NVC-aa-003" kind="presentation" identifier="editTopic" id="PRS-aa-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FRA-aa-004" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1200" y="600"/>
+        </scene>
+        <!--My Collection Navigation Controller-->
+        <scene sceneID="SCN-aa-005">
+            <objects>
+                <navigationController id="NVC-aa-002" userLabel="Collection Navigation Controller" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="My Collection" image="heart.text.square" catalog="system" id="TBI-aa-002"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="NVB-aa-002">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="COL-aa-001" kind="relationship" relationship="rootViewController" id="RLS-aa-004"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FRA-aa-005" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-400" y="1000"/>
+        </scene>
+        <!--My Collection-->
+        <scene sceneID="SCN-aa-006">
+            <objects>
+                <tableViewController id="COL-aa-001" customClass="CollectionTableViewController" customModule="HealthFieldGuide" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="88" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="CTV-aa-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="SavedTopicCell" id="CCL-aa-001" customClass="TopicTableViewCell" customModule="HealthFieldGuide" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="50" width="393" height="88"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="CCL-aa-001" id="CCV-aa-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="362.66666666666669" height="88"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="CIM-aa-001" userLabel="Thumbnail">
+                                            <rect key="frame" x="20" y="12" width="64" height="64"/>
+                                            <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="64" id="AUT-00-043"/>
+                                                <constraint firstAttribute="height" constant="64" id="AUT-00-044"/>
+                                            </constraints>
+                                        </imageView>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Topic Title" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CTL-aa-001" userLabel="Title">
+                                            <rect key="frame" x="96" y="14" width="258.66666666666669" height="20.333333333333332"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Rating and notes" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CSL-aa-001" userLabel="Subtitle">
+                                            <rect key="frame" x="96" y="38.333333333333336" width="258.66666666666669" height="18"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="CIM-aa-001" firstAttribute="leading" secondItem="CCV-aa-001" secondAttribute="leadingMargin" id="AUT-00-045"/>
+                                        <constraint firstItem="CIM-aa-001" firstAttribute="top" secondItem="CCV-aa-001" secondAttribute="top" constant="12" id="AUT-00-046"/>
+                                        <constraint firstItem="CCV-aa-001" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="CIM-aa-001" secondAttribute="bottom" constant="12" id="AUT-00-047"/>
+                                        <constraint firstItem="CTL-aa-001" firstAttribute="leading" secondItem="CIM-aa-001" secondAttribute="trailing" constant="12" id="AUT-00-048"/>
+                                        <constraint firstItem="CCV-aa-001" firstAttribute="trailingMargin" secondItem="CTL-aa-001" secondAttribute="trailing" id="AUT-00-049"/>
+                                        <constraint firstItem="CTL-aa-001" firstAttribute="top" secondItem="CCV-aa-001" secondAttribute="top" constant="14" id="AUT-00-050"/>
+                                        <constraint firstItem="CSL-aa-001" firstAttribute="top" secondItem="CTL-aa-001" secondAttribute="bottom" constant="4" id="AUT-00-051"/>
+                                        <constraint firstItem="CSL-aa-001" firstAttribute="leading" secondItem="CTL-aa-001" secondAttribute="leading" id="AUT-00-052"/>
+                                        <constraint firstItem="CSL-aa-001" firstAttribute="trailing" secondItem="CTL-aa-001" secondAttribute="trailing" id="AUT-00-053"/>
+                                        <constraint firstItem="CCV-aa-001" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="CSL-aa-001" secondAttribute="bottom" constant="14" id="AUT-00-054"/>
+                                        <constraint firstItem="CCV-aa-001" firstAttribute="bottom" secondItem="CSL-aa-001" secondAttribute="bottom" constant="14" priority="250" id="AUT-00-055"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="subtitleLabel" destination="CSL-aa-001" id="AUT-00-056"/>
+                                    <outlet property="thumbnailImageView" destination="CIM-aa-001" id="AUT-00-057"/>
+                                    <outlet property="titleLabel" destination="CTL-aa-001" id="AUT-00-058"/>
+                                    <segue destination="DET-aa-001" kind="show" identifier="showSavedDetail" id="SHW-aa-002"/>
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="COL-aa-001" id="AUT-00-059"/>
+                            <outlet property="delegate" destination="COL-aa-001" id="AUT-00-060"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="My Collection" id="CNI-aa-001"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FRA-aa-006" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="400" y="1000"/>
+        </scene>
+        <!--Edit Navigation Controller-->
+        <scene sceneID="SCN-aa-007">
+            <objects>
+                <navigationController id="NVC-aa-003" userLabel="Edit Navigation Controller" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="NVB-aa-003">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="56"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="EDT-aa-001" kind="relationship" relationship="rootViewController" id="RLS-aa-005"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FRA-aa-007" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2000" y="600"/>
+        </scene>
+        <!--Edit Notes-->
+        <scene sceneID="SCN-aa-008">
+            <objects>
+                <tableViewController id="EDT-aa-001" customClass="EditTopicTableViewController" customModule="HealthFieldGuide" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="interactive" dataMode="static" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="44" sectionHeaderHeight="18" sectionFooterHeight="18" id="ETV-aa-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <sections>
+                            <tableViewSection headerTitle="My Notes" id="ES1-aa-001">
+                                <cells>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" id="EC1-aa-001">
+                                        <rect key="frame" x="20" y="55.333333333333336" width="353" height="162"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="EC1-aa-001" id="ECV-aa-001">
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="162"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="ETX-aa-001" userLabel="Notes Text View">
+                                                    <rect key="frame" x="20" y="11" width="313" height="140"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="140" id="AUT-00-061"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                                </textView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="ETX-aa-001" firstAttribute="top" secondItem="ECV-aa-001" secondAttribute="topMargin" id="AUT-00-062"/>
+                                                <constraint firstItem="ECV-aa-001" firstAttribute="bottomMargin" secondItem="ETX-aa-001" secondAttribute="bottom" id="AUT-00-063"/>
+                                                <constraint firstItem="ETX-aa-001" firstAttribute="leading" secondItem="ECV-aa-001" secondAttribute="leadingMargin" id="AUT-00-064"/>
+                                                <constraint firstItem="ECV-aa-001" firstAttribute="trailingMargin" secondItem="ETX-aa-001" secondAttribute="trailing" id="AUT-00-065"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </cells>
+                            </tableViewSection>
+                            <tableViewSection headerTitle="Rating &amp; Favorite" id="ES2-aa-001">
+                                <cells>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" id="EC2-aa-001">
+                                        <rect key="frame" x="20" y="273.33333333333331" width="353" height="54"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="EC2-aa-001" id="ECV-aa-002">
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="54"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ERS-aa-001" userLabel="Rating Stack">
+                                                    <rect key="frame" x="20" y="11" width="313" height="32"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Rating" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ERL-aa-001">
+                                                            <rect key="frame" x="0.0" y="5.666666666666667" width="52" height="20.666666666666668"/>
+                                                            <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="ESG-aa-001" userLabel="Rating Control">
+                                                            <rect key="frame" x="64" y="0.0" width="249" height="33"/>
+                                                            <segments>
+                                                                <segment title="–"/>
+                                                                <segment title="1★"/>
+                                                                <segment title="2★"/>
+                                                                <segment title="3★"/>
+                                                                <segment title="4★"/>
+                                                                <segment title="5★"/>
+                                                            </segments>
+                                                        </segmentedControl>
+                                                    </subviews>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="ERS-aa-001" firstAttribute="top" secondItem="ECV-aa-002" secondAttribute="topMargin" id="AUT-00-066"/>
+                                                <constraint firstItem="ECV-aa-002" firstAttribute="bottomMargin" secondItem="ERS-aa-001" secondAttribute="bottom" id="AUT-00-067"/>
+                                                <constraint firstItem="ERS-aa-001" firstAttribute="leading" secondItem="ECV-aa-002" secondAttribute="leadingMargin" id="AUT-00-068"/>
+                                                <constraint firstItem="ECV-aa-002" firstAttribute="trailingMargin" secondItem="ERS-aa-001" secondAttribute="trailing" id="AUT-00-069"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" id="EC3-aa-001">
+                                        <rect key="frame" x="20" y="327.33333333333331" width="353" height="53"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="EC3-aa-001" id="ECV-aa-003">
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="53"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="EFS-aa-001" userLabel="Favorite Stack">
+                                                    <rect key="frame" x="20" y="11" width="313" height="31"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Favorite" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EFL-aa-001">
+                                                            <rect key="frame" x="0.0" y="5" width="250" height="21"/>
+                                                            <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="ESW-aa-001" userLabel="Favorite Switch">
+                                                            <rect key="frame" x="262" y="0.0" width="51" height="31"/>
+                                                        </switch>
+                                                    </subviews>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="EFS-aa-001" firstAttribute="top" secondItem="ECV-aa-003" secondAttribute="topMargin" id="AUT-00-070"/>
+                                                <constraint firstItem="ECV-aa-003" firstAttribute="bottomMargin" secondItem="EFS-aa-001" secondAttribute="bottom" id="AUT-00-071"/>
+                                                <constraint firstItem="EFS-aa-001" firstAttribute="leading" secondItem="ECV-aa-003" secondAttribute="leadingMargin" id="AUT-00-072"/>
+                                                <constraint firstItem="ECV-aa-003" firstAttribute="trailingMargin" secondItem="EFS-aa-001" secondAttribute="trailing" id="AUT-00-073"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </cells>
+                            </tableViewSection>
+                            <tableViewSection headerTitle="My Photo" id="ES3-aa-001">
+                                <cells>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" id="EC4-aa-001">
+                                        <rect key="frame" x="20" y="436.33333333333331" width="353" height="258"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="EC4-aa-001" id="ECV-aa-004">
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="258"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="EPS-aa-001" userLabel="Photo Stack">
+                                                    <rect key="frame" x="20" y="11" width="313" height="236"/>
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="EPH-aa-001" userLabel="Photo">
+                                                            <rect key="frame" x="0.0" y="0.0" width="313" height="200"/>
+                                                            <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="200" id="AUT-00-074"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EPB-aa-001" userLabel="Choose Photo Button">
+                                                            <rect key="frame" x="0.0" y="210" width="313" height="26"/>
+                                                            <state key="normal" title="Choose Photo…"/>
+                                                            <connections>
+                                                                <action selector="choosePhotoTapped:" destination="EDT-aa-001" eventType="touchUpInside" id="AUT-00-075"/>
+                                                            </connections>
+                                                        </button>
+                                                    </subviews>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="EPS-aa-001" firstAttribute="top" secondItem="ECV-aa-004" secondAttribute="topMargin" id="AUT-00-076"/>
+                                                <constraint firstItem="ECV-aa-004" firstAttribute="bottomMargin" secondItem="EPS-aa-001" secondAttribute="bottom" id="AUT-00-077"/>
+                                                <constraint firstItem="EPS-aa-001" firstAttribute="leading" secondItem="ECV-aa-004" secondAttribute="leadingMargin" id="AUT-00-078"/>
+                                                <constraint firstItem="ECV-aa-004" firstAttribute="trailingMargin" secondItem="EPS-aa-001" secondAttribute="trailing" id="AUT-00-079"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </cells>
+                            </tableViewSection>
+                        </sections>
+                        <connections>
+                            <outlet property="dataSource" destination="EDT-aa-001" id="AUT-00-080"/>
+                            <outlet property="delegate" destination="EDT-aa-001" id="AUT-00-081"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Edit Notes" id="ENI-aa-001">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="ECB-aa-001">
+                            <connections>
+                                <action selector="cancelTapped:" destination="EDT-aa-001" id="AUT-00-082"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" style="done" systemItem="save" id="ESB-aa-001">
+                            <connections>
+                                <segue destination="EXT-aa-001" kind="unwind" identifier="saveUnwind" unwindAction="unwindToDetail:" id="UNW-aa-001"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="choosePhotoButton" destination="EPB-aa-001" id="AUT-00-083"/>
+                        <outlet property="favoriteSwitch" destination="ESW-aa-001" id="AUT-00-084"/>
+                        <outlet property="notesTextView" destination="ETX-aa-001" id="AUT-00-085"/>
+                        <outlet property="photoImageView" destination="EPH-aa-001" id="AUT-00-086"/>
+                        <outlet property="ratingSegmentedControl" destination="ESG-aa-001" id="AUT-00-087"/>
+                    </connections>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FRA-aa-008" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <exit id="EXT-aa-001" userLabel="Exit" sceneMemberID="exit"/>
+            </objects>
+            <point key="canvasLocation" x="2800" y="600"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="heart.text.square" catalog="system" width="128" height="114"/>
+        <image name="magnifyingglass" catalog="system" width="128" height="117"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGroupedBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemIndigoColor">
+            <color red="0.34509803921568627" green="0.33725490196078434" blue="0.83921568627450982" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
