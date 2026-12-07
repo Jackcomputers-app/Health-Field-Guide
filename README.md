@@ -2,6 +2,9 @@
 
 A two-tab iOS "Explorer's Field Guide" for health topics, built with Swift, UIKit, and Xcode Storyboards. Users search live health articles, read the full details, and save topics to a personal collection with notes, a 1–5 star rating, a favorite toggle, a photo, and text highlights.
 
+<img width="461" height="911" alt="Screenshot 2026-12-07 at 1 39 10 PM" src="https://github.com/user-attachments/assets/71bea3f6-9110-4073-93eb-1f8f9a984167" />
+
+
 ## Public API
 
 **MyHealthfinder API (v4)** from the U.S. Office of Disease Prevention and Health Promotion (health.gov). It's free and needs no API key.
