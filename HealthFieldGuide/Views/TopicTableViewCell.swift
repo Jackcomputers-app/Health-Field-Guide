@@ -1,8 +1,5 @@
 import UIKit
 
-/// Custom cell used by both the Discover and My Collection lists.
-/// Layout (thumbnail on the left, title + subtitle on the right) is built with
-/// Auto Layout constraints in Main.storyboard.
 class TopicTableViewCell: UITableViewCell {
 
     @IBOutlet weak var thumbnailImageView: UIImageView!

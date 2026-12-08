@@ -1,6 +1,5 @@
 import UIKit
 
-/// Saves the user's collection (and their attached photos) in the app's Documents folder.
 
 final class CollectionStore {
     static let shared = CollectionStore()

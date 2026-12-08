@@ -114,7 +114,6 @@ class DiscoverTableViewController: UITableViewController, UISearchBarDelegate {
         }
     }
 
-    /// Fades a spinner in and out while a search is running.
     @MainActor
     private func setLoading(_ loading: Bool) {
         isLoading = loading
@@ -164,7 +163,6 @@ class DiscoverTableViewController: UITableViewController, UISearchBarDelegate {
               let indexPath = tableView.indexPathForSelectedRow else { return }
 
         let topic = topics[indexPath.row]
-        // If it's already saved, open the saved copy so the user's notes show up.
         detailVC.topic = CollectionStore.shared.item(withID: topic.id) ?? topic
         tableView.deselectRow(at: indexPath, animated: true)
     }

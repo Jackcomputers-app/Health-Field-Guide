@@ -1,7 +1,6 @@
 import UIKit
 import SafariServices
 
-//Scroll view to view all of the tasks.
 class TopicDetailViewController: UIViewController {
 
     @IBOutlet weak var scrollView: UIScrollView!
@@ -14,7 +13,6 @@ class TopicDetailViewController: UIViewController {
     @IBOutlet weak var sectionsStackView: UIStackView!
     @IBOutlet weak var editBarButton: UIBarButtonItem!
 
-    /// Set by the previous screen in prepare(for:sender:).
     var topic: HealthTopic!
 
     private var isSaved: Bool {
@@ -43,7 +41,6 @@ class TopicDetailViewController: UIViewController {
         }
     }
 
-    /// Downloads the full article for a topic that only has an id + title.
     private func loadFullTopic() {
         sectionsStackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
         let spinner = UIActivityIndicatorView(style: .medium)
@@ -124,7 +121,7 @@ class TopicDetailViewController: UIViewController {
     }
 
     private func loadHeaderImage() {
-        // The user's photo takes priority over the API image.
+        // Allow the user to upload an API image.
         if let filename = topic.customImageFilename,
            let photo = CollectionStore.shared.loadImage(named: filename) {
             headerImageView.image = photo
@@ -151,7 +148,6 @@ class TopicDetailViewController: UIViewController {
         }
     }
 
-    /// Giving the section a section heading.
     private func buildSections() {
         sectionsStackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
 
@@ -272,7 +268,7 @@ private func saveHighlightChanges() {
         CollectionStore.shared.add(topic)
         updateUI()
 
-        // Small "pop" so the user sees it worked.
+        // Small animantion
         UIView.animate(withDuration: 0.12, animations: {
             sender.transform = CGAffineTransform(scaleX: 1.08, y: 1.08)
         }, completion: { _ in
@@ -312,7 +308,7 @@ private func saveHighlightChanges() {
         editVC.topic = topic
     }
 
-    /// The Edit screen's Save button unwinds here with the edited topic.
+
     @IBAction func unwindToDetail(_ segue: UIStoryboardSegue) {
         guard segue.identifier == "saveUnwind",
               let editVC = segue.source as? EditTopicTableViewController,
@@ -345,29 +341,82 @@ extension TopicDetailViewController: UITextViewDelegate {
                   defaultAction: UIAction) -> UIAction? {
         guard case .link(let url) = textItem.content else { return defaultAction }
 
-        // Yellow highlight → show the note
+        // Yellow Highlight
         if url.scheme == "highlight" {
             guard let id = UUID(uuidString: url.host ?? ""),
                   let highlight = topic.highlights.first(where: { $0.id == id }) else { return nil }
             return UIAction { [weak self] _ in self?.showHighlight(highlight) }
         }
 
-        // Normal web link → open it inside the app
+        // Use in app browser
         guard let webURL = Self.webURL(from: url) else { return defaultAction }
         return UIAction { [weak self] _ in self?.openInAppBrowser(webURL) }
     }
 
-    /// Some links in the API's HTML are relative (e.g. "/myhealthfinder/..."),
-    /// so attach them to health.gov. Returns nil for mailto:, tel:, etc.
+
     static func webURL(from url: URL) -> URL? {
+        var resolved: URL?
         if let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" {
-            return url
-        }
-        if url.scheme == nil || url.scheme == "applewebdata" {
+            resolved = url
+        } else if url.scheme == nil || url.scheme == "applewebdata" {
             let path = url.scheme == nil ? url.absoluteString : url.path
-            return URL(string: path, relativeTo: URL(string: "https://odphp.health.gov"))?.absoluteURL
+            resolved = URL(string: path, relativeTo: URL(string: "https://odphp.health.gov"))?.absoluteURL
         }
-        return nil
+        guard let resolved else { return nil }
+
+        return unwrapOutlink(resolved) ?? resolved
+    }
+
+    
+    ///Link parsing.
+    static func unwrapOutlink(_ url: URL) -> URL? {
+        let text = url.absoluteString
+        guard let markerRange = text.range(of: "/outlink/") else { return nil }
+
+        // Skip the "topicsearch.json/" part, up to the next "/".
+        let afterMarker = text[markerRange.upperBound...]
+        guard let slash = afterMarker.firstIndex(of: "/") else { return nil }
+        var packed = String(afterMarker[afterMarker.index(after: slash)...])
+
+        // Cut off "?_label_=<link text>" (it's only the text that was shown on screen).
+        if let labelRange = packed.range(of: "?_label_=") ?? packed.range(of: "&_label_=") {
+            packed = String(packed[..<labelRange.lowerBound])
+        }
+
+        // "?_hash_=section" means "#section" (a jump to part of the page).
+        var hashFragment: String?
+        if let hashRange = packed.range(of: "[?&]_hash_=[^&]*", options: .regularExpression) {
+            hashFragment = String(packed[hashRange].dropFirst("?_hash_=".count))
+            packed = String(packed[..<hashRange.lowerBound])
+        }
+
+        // Decode %3A / %20 etc., trim spaces, and remove the "-0" link number at the end.
+        var decoded = (packed.removingPercentEncoding ?? packed).trimmingCharacters(in: .whitespaces)
+        if let numberRange = decoded.range(of: "-[0-9]{1,2}$", options: .regularExpression) {
+            decoded.removeSubrange(numberRange)
+        }
+        decoded = decoded.trimmingCharacters(in: .whitespaces)
+        guard !decoded.isEmpty else { return nil }
+
+        var scheme = "https"
+        var rest: String
+        if let schemeRange = decoded.range(of: "^https?[:/]+", options: [.regularExpression, .caseInsensitive]) {
+            // Starts with http/https, followed by any mix of ":" and "/".
+            scheme = decoded[schemeRange].lowercased().hasPrefix("https") ? "https" : "http"
+            rest = String(decoded[schemeRange.upperBound...])
+        } else {
+            // No scheme means it's a page on health.gov itself.
+            while decoded.hasPrefix("/") || decoded.hasPrefix(":") { decoded.removeFirst() }
+            rest = "odphp.health.gov/" + decoded
+        }
+        rest = rest.replacingOccurrences(of: ":", with: "/")
+
+        var address = "\(scheme)://\(rest)"
+        if let hashFragment, !hashFragment.isEmpty { address += "#" + hashFragment }
+
+        // Spaces or other odd characters? Percent-encode them so URL(string:) succeeds.
+        return URL(string: address)
+            ?? URL(string: address.addingPercentEncoding(withAllowedCharacters: .urlFragmentAllowed) ?? address)
     }
 
     func openInAppBrowser(_ url: URL) {

@@ -1,7 +1,6 @@
 import UIKit
 
 extension UIViewController {
-    /// Shows a simple alert with an OK button. Always runs on the main thread.
     @MainActor
     func presentAlert(title: String, message: String) {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
@@ -27,7 +26,7 @@ extension String {
             return NSAttributedString(string: strippingHTMLTags)
         }
 
-        // Use the system label color so the text is readable in Dark Mode.
+        // Use system color
         attributed.addAttribute(.foregroundColor,
                                 value: UIColor.label,
                                 range: NSRange(location: 0, length: attributed.length))
