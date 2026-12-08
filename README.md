@@ -11,8 +11,14 @@ A two-tab iOS "Explorer's Field Guide" for health topics, built with Swift, UIKi
 MyHealthfinder API (v4) from the U.S. Office of Disease Prevention and Health Promotion (health.gov). It's free and needs no API key.
 
 Endpoint used: GET https://odphp.health.gov/myhealthfinder/api/v4/topicsearch.json
+
+
 Query parameters: keyword (the user's search text) and lang=en
+
+
 Sample pull: https://odphp.health.gov/myhealthfinder/api/v4/topicsearch.json?keyword=alcohol&lang=en
+
+
 Documentation: https://odphp.health.gov/our-work/national-health-initiatives/health-literacy/consumer-health-content/free-web-content/apis-developers/how-use-api
 
 Please note this data comes from the health.gov 
