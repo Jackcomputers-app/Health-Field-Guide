@@ -26,4 +26,4 @@ The URL is built with `URLComponents` and `URLQueryItem` in `NetworkController.s
 
 ## Running
 
-Open `HealthFieldGuide.xcodeproj` in Xcode 16 or later, choose an iPhone simulator, and press **Run** (⌘R). The app requires iOS 17 or later.
+Open `HealthFieldGuide.xcodeproj` in Xcode, ensure that you have an iPhone simulator installed, and press **Run** (⌘R). The app requires iOS 17 or later.
