@@ -3,6 +3,9 @@
 
 A two-tab iOS "Explorer's Field Guide" for health topics, built with Swift, UIKit, and Storyboards. The user will be able to access the Office of Disease Prevention and Health Promotion(health.gov) and read articles about their health. When the users opens the app the app with query and get all of the avabile topics from health.gov and allow the user to read, highlight and makes notes on the article. 
 
+<img width="461" height="911" alt="Screenshot 2026-12-07 at 1 39 10 PM" src="https://github.com/user-attachments/assets/24cbdd98-4214-4666-a196-79eecdec6ad9" />
+
+
 # Public API
 
 MyHealthfinder API (v4) from the U.S. Office of Disease Prevention and Health Promotion (health.gov). It's free and needs no API key.
