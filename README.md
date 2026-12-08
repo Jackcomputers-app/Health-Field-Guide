@@ -21,7 +21,7 @@ Sample pull: https://odphp.health.gov/myhealthfinder/api/v4/topicsearch.json?key
 
 Documentation: https://odphp.health.gov/our-work/national-health-initiatives/health-literacy/consumer-health-content/free-web-content/apis-developers/how-use-api
 
-Please note this data comes from the health.gov 
+Please note this data comes from health.gov 
 
 API info: https://odphp.health.gov/our-work/national-health-initiatives/health-literacy/consumer-health-content/free-web-content/apis-developers/api-documentation 
 
